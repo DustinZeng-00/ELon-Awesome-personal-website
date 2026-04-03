@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>埃隆·马斯克 - 企业家与创新者</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        space: '#0f172a',
+                        tesla: '#e82127',
+                        spacex: '#003366',
+                        accent: '#3b82f6',
+                        dark: '#1e293b',
+                        light: '#f8fafc'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['Roboto Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            }
+            .transition-all-300 {
+                transition: all 300ms ease-in-out;
+            }
+            .transition-all-500 {
+                transition: all 500ms ease-in-out;
+            }
+            .bg-gradient-space {
+                background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            }
+            .bg-gradient-tesla {
+                background: linear-gradient(135deg, #e82127 0%, #ff6b6b 100%);
+            }
+            .bg-gradient-spacex {
+                background: linear-gradient(135deg, #003366 0%, #1a56db 100%);
+            }
+            .animate-float {
+                animation: float 6s ease-in-out infinite;
+            }
+            .animate-pulse-slow {
+                animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            }
+            .animate-fade-in {
+                animation: fadeIn 1s ease-in-out;
+            }
+            .animate-slide-up {
+                animation: slideUp 0.8s ease-out;
+            }
+            .hover-scale {
+                transition: transform 0.3s ease;
+            }
+            .hover-scale:hover {
+                transform: scale(1.05);
+            }
+            .hover-lift {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .hover-lift:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            }
+            @keyframes float {
+                0% {
+                    transform: translateY(0px);
+                }
+                50% {
+                    transform: translateY(-20px);
+                }
+                100% {
+                    transform: translateY(0px);
+                }
+            }
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            @keyframes slideUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(40px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        }
+    </style>
+</head>
+<body class="bg-space text-light font-sans">
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 left-0 right-0 bg-space/90 backdrop-blur-md z-50 border-b border-gray-800">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <a href="#" class="text-2xl font-bold text-white">埃隆·马斯克</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-300 hover:text-white transition-all-300 relative group">
+                        首页
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#about" class="text-gray-300 hover:text-white transition-all-300 relative group">
+                        关于
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#personal" class="text-gray-300 hover:text-white transition-all-300 relative group">
+                        个人生活
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#companies" class="text-gray-300 hover:text-white transition-all-300 relative group">
+                        公司
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#achievements" class="text-gray-300 hover:text-white transition-all-300 relative group">
+                        成就
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#news" class="text-gray-300 hover:text-white transition-all-300 relative group">
+                        新闻
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#contact" class="text-gray-300 hover:text-white transition-all-300 relative group">
+                        联系
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                </div>
+                <button id="menu-toggle" class="md:hidden text-gray-300">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            <!-- 移动端菜单 -->
+            <div id="mobile-menu" class="md:hidden hidden mt-4 pb-4">
+                <a href="#home" class="block py-2 text-gray-300 hover:text-white">首页</a>
+                <a href="#about" class="block py-2 text-gray-300 hover:text-white">关于</a>
+                <a href="#personal" class="block py-2 text-gray-300 hover:text-white">个人生活</a>
+                <a href="#companies" class="block py-2 text-gray-300 hover:text-white">公司</a>
+                <a href="#achievements" class="block py-2 text-gray-300 hover:text-white">成就</a>
+                <a href="#news" class="block py-2 text-gray-300 hover:text-white">新闻</a>
+                <a href="#contact" class="block py-2 text-gray-300 hover:text-white">联系</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首页 -->
+    <section id="home" class="pt-32 pb-24 bg-gradient-space">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                        <span class="text-accent">埃隆·马斯克</span>
+                    </h1>
+                    <p class="text-2xl md:text-3xl text-gray-300 mb-8">企业家 • 创新者 • 愿景家</p>
+                    <p class="text-gray-400 mb-10 text-lg">SpaceX创始人、特斯拉CEO，可持续能源和太空探索的先驱者。致力于通过技术创新改变人类未来，实现火星殖民和全球可持续能源转型。</p>
+                    <div class="flex space-x-4">
+                        <a href="#companies" class="bg-accent text-white px-6 py-3 rounded-lg hover:bg-accent/90 transition-all-300 hover-lift">探索公司</a>
+                        <a href="#about" class="border border-gray-600 text-gray-300 px-6 py-3 rounded-lg hover:border-white hover:text-white transition-all-300 hover-lift">了解更多</a>
+                    </div>
+                </div>
+                <div class="md:w-2/5">
+                    <div class="relative">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-tesla to-spacex rounded-full blur-lg opacity-70"></div>
+                        <div class="relative bg-dark rounded-full p-1">
+                            <div class="bg-space rounded-full w-full h-80 flex items-center justify-center">
+                                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Elon%20Musk%20portrait%20professional%20photo&image_size=square" alt="埃隆·马斯克" class="w-64 h-64 rounded-full object-cover animate-float">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于 -->
+    <section id="about" class="py-24 bg-dark">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-16">关于埃隆</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6 text-accent">个人简介</h3>
+                    <p class="text-gray-300 mb-6">埃隆·里夫·马斯克（Elon Reeve Musk）于1971年6月28日出生于南非比勒陀利亚，拥有南非、加拿大和美国三重国籍。他是一位企业家、工程师和慈善家，以其雄心勃勃的愿景和创新精神而闻名。</p>
+                    <p class="text-gray-300 mb-6">马斯克毕业于宾夕法尼亚大学，获得经济学和物理学双学士学位。后来他前往加利福尼亚州斯坦福大学攻读应用物理学博士学位，但仅两天后就辍学，开始追求他的创业梦想。</p>
+                    <p class="text-gray-300 mb-6">马斯克以其减少人类对化石燃料依赖和使人类成为多行星物种的雄心目标而闻名。他被认为是21世纪最具影响力的企业家之一，通过其领导的多家公司推动了技术创新的边界。</p>
+                    <p class="text-gray-300">除了商业成功外，马斯克还以其直言不讳的个性和对未来技术的大胆预测而受到关注。他的目标包括实现火星殖民、开发可持续能源解决方案以及通过神经技术增强人类能力。</p>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6 text-accent">关键里程碑</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <span class="text-accent font-bold">1995</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white mb-1">创立Zip2</h4>
+                                <p class="text-gray-400">马斯克与兄弟共同创立了Zip2，一家网络软件公司，后来以3.07亿美元的价格出售。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <span class="text-accent font-bold">1999</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white mb-1">创立X.com</h4>
+                                <p class="text-gray-400">马斯克创立了X.com，后来与Confinity合并成为PayPal，于2002年以15亿美元出售给eBay。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <span class="text-accent font-bold">2002</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white mb-1">创立SpaceX</h4>
+                                <p class="text-gray-400">马斯克创立了太空探索技术公司（SpaceX），目标是降低太空运输成本并实现火星殖民。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <span class="text-accent font-bold">2004</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white mb-1">加入特斯拉</h4>
+                                <p class="text-gray-400">马斯克投资并加入特斯拉汽车公司（现特斯拉公司），后来成为其CEO。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <span class="text-accent font-bold">2016</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white mb-1">创立Neuralink</h4>
+                                <p class="text-gray-400">马斯克创立了Neuralink，一家专注于开发脑机接口的神经技术公司。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <span class="text-accent font-bold">2022</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white mb-1">收购Twitter</h4>
+                                <p class="text-gray-400">马斯克以440亿美元收购了Twitter（现更名为X），计划将其转变为全方位的"超级应用"。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 个人生活 -->
+    <section id="personal" class="py-24 bg-dark">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-16">个人生活</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6 text-accent">家庭与背景</h3>
+                    <div class="space-y-6">
+                        <div class="bg-space p-6 rounded-lg border border-gray-800 hover-lift">
+                            <h4 class="font-semibold text-white mb-2">家庭背景</h4>
+                            <p class="text-gray-400">埃隆·马斯克出生于南非比勒陀利亚，父亲是南非工程师，母亲是加拿大模特和营养师。他有一个弟弟金巴尔和一个妹妹托斯卡。</p>
+                        </div>
+                        <div class="bg-space p-6 rounded-lg border border-gray-800 hover-lift">
+                            <h4 class="font-semibold text-white mb-2">婚姻与子女</h4>
+                            <p class="text-gray-400">马斯克经历了多段婚姻，目前与女友格里姆斯（Grimes）有一个儿子。他共有10个孩子，其中包括一对双胞胎和一组三胞胎。</p>
+                        </div>
+                        <div class="bg-space p-6 rounded-lg border border-gray-800 hover-lift">
+                            <h4 class="font-semibold text-white mb-2">教育背景</h4>
+                            <p class="text-gray-400">马斯克在南非完成中学教育后，前往加拿大皇后大学学习，后转学到美国宾夕法尼亚大学，获得经济学和物理学双学士学位。</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6 text-accent">兴趣与爱好</h3>
+                    <div class="space-y-6">
+                        <div class="bg-space p-6 rounded-lg border border-gray-800 hover-lift">
+                            <h4 class="font-semibold text-white mb-2">科技与创新</h4>
+                            <p class="text-gray-400">马斯克对科技和创新充满热情，经常工作12-14小时，致力于解决人类面临的重大挑战，如气候变化和太空探索。</p>
+                        </div>
+                        <div class="bg-space p-6 rounded-lg border border-gray-800 hover-lift">
+                            <h4 class="font-semibold text-white mb-2">太空探索</h4>
+                            <p class="text-gray-400">马斯克对太空探索有着浓厚的兴趣，他创立SpaceX的目标就是实现人类火星殖民，使人类成为多行星物种。</p>
+                        </div>
+                        <div class="bg-space p-6 rounded-lg border border-gray-800 hover-lift">
+                            <h4 class="font-semibold text-white mb-2">阅读与学习</h4>
+                            <p class="text-gray-400">马斯克是一个 voracious reader，从小就喜欢阅读科幻小说和科学书籍，这对他的创新思维和远见卓识产生了深远影响。</p>
+                        </div>
+                        <div class="bg-space p-6 rounded-lg border border-gray-800 hover-lift">
+                            <h4 class="font-semibold text-white mb-2">个人哲学</h4>
+                            <p class="text-gray-400">马斯克信奉第一性原理思维，强调从基本事实出发进行推理，而不是模仿他人。他认为人类应该努力拓展意识的范围和规模，确保文明的延续。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 公司 -->
+    <section id="companies" class="py-24 bg-space">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-16">公司</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-dark rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all-300 border border-gray-800 hover-lift">
+                    <div class="h-48">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=SpaceX%20rocket%20launch%20space%20exploration&image_size=landscape_16_9" alt="SpaceX" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-semibold mb-4 text-white">SpaceX</h3>
+                        <p class="text-gray-400 mb-6">太空探索技术公司（SpaceX）是一家美国航空航天制造商和太空运输公司，成立于2002年。SpaceX的目标是降低太空运输成本并实现火星殖民。公司开发了猎鹰系列火箭和龙飞船，成为全球领先的商业航天公司。</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-gray-800 text-gray-300 px-3 py-1 rounded-full text-sm">火箭技术</span>
+                            <span class="bg-gray-800 text-gray-300 px-3 py-1 rounded-full text-sm">太空探索</span>
+                            <span class="bg-gray-800 text-gray-300 px-3 py-1 rounded-full text-sm">星链</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-dark rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all-300 border border-gray-800 hover-lift">
+                    <div class="h-48">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Tesla%20electric%20car%20modern%20design&image_size=landscape_16_9" alt="Tesla" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-semibold mb-4 text-white">特斯拉</h3>
+                        <p class="text-gray-400 mb-6">特斯拉公司是一家美国电动汽车和清洁能源公司。特斯拉设计和制造电动汽车、电池储能系统和太阳能板，其使命是加速世界向可持续能源的过渡。公司的Model S、Model 3、Model X和Model Y等车型已成为电动汽车市场的领导者。</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-gray-800 text-gray-300 px-3 py-1 rounded-full text-sm">电动汽车</span>
+                            <span class="bg-gray-800 text-gray-300 px-3 py-1 rounded-full text-sm">可再生能源</span>
+                            <span class="bg-gray-800 text-gray-300 px-3 py-1 rounded-full text-sm">自动驾驶</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-dark rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all-300 border border-gray-800 hover-lift">
+                    <div class="h-48">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Neuralink%20brain%20computer%20interface%20technology&image_size=landscape_16_9" alt="Neuralink" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-semibold mb-4 text-white">Neuralink</h3>
+                        <p class="text-gray-400 mb-6">Neuralink是一家开发可植入脑机接口的神经技术公司。公司的目标是开发能够帮助瘫痪患者和其他神经系统疾病患者的设备。Neuralink的技术旨在通过直接连接大脑和计算机，实现人机交互的突破。</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-gray-800 text-gray-300 px-3 py-1 rounded-full text-sm">脑机接口</span>
+                            <span class="bg-gray-800 text-gray-300 px-3 py-1 rounded-full text-sm">神经科学</span>
+                            <span class="bg-gray-800 text-gray-300 px-3 py-1 rounded-full text-sm">医疗技术</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-dark rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all-300 border border-gray-800 hover-lift">
+                    <div class="h-48">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=X%20formerly%20Twitter%20social%20media%20platform&image_size=landscape_16_9" alt="X" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-semibold mb-4 text-white">X（前Twitter）</h3>
+                        <p class="text-gray-400 mb-6">X（前Twitter）是马斯克于2022年收购的社交媒体平台。马斯克计划将X转变为一个全方位的"超级应用"，提供社交网络、支付、 messaging等多种功能。X的目标是成为互联网的"数字 town square"。</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-gray-800 text-gray-300 px-3 py-1 rounded-full text-sm">社交媒体</span>
+                            <span class="bg-gray-800 text-gray-300 px-3 py-1 rounded-full text-sm">技术</span>
+                            <span class="bg-gray-800 text-gray-300 px-3 py-1 rounded-full text-sm">通信</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-dark rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all-300 border border-gray-800 hover-lift">
+                    <div class="h-48">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=SolarCity%20solar%20panels%20renewable%20energy&image_size=landscape_16_9" alt="SolarCity" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-semibold mb-4 text-white">SolarCity</h3>
+                        <p class="text-gray-400 mb-6">SolarCity是一家太阳能服务公司，由马斯克的表兄弟创立。马斯克担任董事长并帮助指导公司，该公司后来于2016年被特斯拉收购。SolarCity专注于太阳能面板的安装和融资，为家庭和企业提供清洁能源解决方案。</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-gray-800 text-gray-300 px-3 py-1 rounded-full text-sm">太阳能</span>
+                            <span class="bg-gray-800 text-gray-300 px-3 py-1 rounded-full text-sm">可再生能源</span>
+                            <span class="bg-gray-800 text-gray-300 px-3 py-1 rounded-full text-sm">可持续发展</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-dark rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all-300 border border-gray-800 hover-lift">
+                    <div class="h-48">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=The%20Boring%20Company%20tunnel%20infrastructure&image_size=landscape_16_9" alt="The Boring Company" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-semibold mb-4 text-white">The Boring Company</h3>
+                        <p class="text-gray-400 mb-6">The Boring Company是马斯克创立的基础设施和隧道建设公司。其目标是通过建设地下交通系统来减少交通拥堵。公司开发了地下隧道技术，旨在实现高速地下交通，缓解城市交通压力。</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-gray-800 text-gray-300 px-3 py-1 rounded-full text-sm">基础设施</span>
+                            <span class="bg-gray-800 text-gray-300 px-3 py-1 rounded-full text-sm">隧道建设</span>
+                            <span class="bg-gray-800 text-gray-300 px-3 py-1 rounded-full text-sm">交通</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 成就 -->
+    <section id="achievements" class="py-24 bg-dark">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-16">成就</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6 text-accent">太空探索</h3>
+                    <div class="space-y-6">
+                        <div class="bg-space p-6 rounded-lg border border-gray-800 hover-lift">
+                            <h4 class="font-semibold text-white mb-2">首个私人资助的液体燃料火箭进入轨道</h4>
+                            <p class="text-gray-400">2008年，SpaceX的猎鹰1号成为首个成功进入轨道的私人开发液体燃料火箭，标志着商业航天的重大突破。</p>
+                        </div>
+                        <div class="bg-space p-6 rounded-lg border border-gray-800 hover-lift">
+                            <h4 class="font-semibold text-white mb-2">首个私人资助公司发射、轨道运行并回收航天器</h4>
+                            <p class="text-gray-400">2010年，SpaceX的龙飞船成为首个从轨道成功回收的私人开发航天器，为可重复使用航天器技术奠定了基础。</p>
+                        </div>
+                        <div class="bg-space p-6 rounded-lg border border-gray-800 hover-lift">
+                            <h4 class="font-semibold text-white mb-2">首个私人资助公司向国际空间站发送航天器</h4>
+                            <p class="text-gray-400">2012年，SpaceX的龙飞船成为首个与国际空间站对接的私人开发航天器，开启了商业太空补给的新时代。</p>
+                        </div>
+                        <div class="bg-space p-6 rounded-lg border border-gray-800 hover-lift">
+                            <h4 class="font-semibold text-white mb-2">首个可重复使用火箭</h4>
+                            <p class="text-gray-400">2015年，SpaceX成功回收猎鹰9号火箭的第一级，标志着可重复使用火箭技术的重大里程碑，大幅降低了太空发射成本。</p>
+                        </div>
+                        <div class="bg-space p-6 rounded-lg border border-gray-800 hover-lift">
+                            <h4 class="font-semibold text-white mb-2">星链卫星互联网</h4>
+                            <p class="text-gray-400">SpaceX的星链项目已部署数千颗卫星，为全球提供高速互联网服务，特别是偏远地区的网络接入。</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6 text-accent">电动汽车与可持续能源</h3>
+                    <div class="space-y-6">
+                        <div class="bg-space p-6 rounded-lg border border-gray-800 hover-lift">
+                            <h4 class="font-semibold text-white mb-2">电动汽车量产</h4>
+                            <p class="text-gray-400">特斯拉已成为电动汽车生产的领导者，Model 3和Model Y等车型成为畅销车型，推动了全球电动汽车市场的增长。</p>
+                        </div>
+                        <div class="bg-space p-6 rounded-lg border border-gray-800 hover-lift">
+                            <h4 class="font-semibold text-white mb-2">电池技术突破</h4>
+                            <p class="text-gray-400">特斯拉的超级工厂革新了电池生产，使电动汽车更加经济实惠和普及，同时提高了电池能量密度和寿命。</p>
+                        </div>
+                        <div class="bg-space p-6 rounded-lg border border-gray-800 hover-lift">
+                            <h4 class="font-semibold text-white mb-2">自动驾驶技术</h4>
+                            <p class="text-gray-400">特斯拉的Autopilot系统推动了自动驾驶技术的边界，不断迭代更新，为未来的完全自动驾驶奠定基础。</p>
+                        </div>
+                        <div class="bg-space p-6 rounded-lg border border-gray-800 hover-lift">
+                            <h4 class="font-semibold text-white mb-2">太阳能整合</h4>
+                            <p class="text-gray-400">通过收购SolarCity，特斯拉整合了太阳能解决方案与其电动汽车和能源存储产品，创建了完整的可持续能源生态系统。</p>
+                        </div>
+                        <div class="bg-space p-6 rounded-lg border border-gray-800 hover-lift">
+                            <h4 class="font-semibold text-white mb-2">能源存储解决方案</h4>
+                            <p class="text-gray-400">特斯拉的Powerwall和Powerpack等能源存储产品为家庭和企业提供了可再生能源存储解决方案，促进了电网稳定性。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 新闻 -->
+    <section id="news" class="py-24 bg-space">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-16">最新新闻</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-dark rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all-300 border border-gray-800 hover-lift">
+                    <div class="h-48">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=SpaceX%20Starship%20Mars%20mission%20launch&image_size=landscape_16_9" alt="SpaceX Starship Mars mission" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-sm text-gray-400">2026年4月</span>
+                        <h3 class="text-xl font-semibold mt-2 mb-4 text-white">SpaceX成功发射星舰前往火星</h3>
+                        <p class="text-gray-400 mb-4">SpaceX的星舰 spacecraft成功完成了首次载人火星任务，标志着人类太空探索的历史性里程碑。这次任务将为未来的火星殖民奠定基础。</p>
+                        <a href="https://www.spacex.com/news/" target="_blank" class="text-accent hover:underline flex items-center">
+                            阅读更多 <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-dark rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all-300 border border-gray-800 hover-lift">
+                    <div class="h-48">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Tesla%20autonomous%20driving%20technology%20next%20generation&image_size=landscape_16_9" alt="Tesla next-gen Autopilot" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-sm text-gray-400">2026年3月</span>
+                        <h3 class="text-xl font-semibold mt-2 mb-4 text-white">特斯拉推出新一代自动驾驶技术</h3>
+                        <p class="text-gray-400 mb-4">特斯拉推出了最新的Autopilot技术，具备完全自动驾驶能力和增强的安全功能。这项技术将大幅提升驾驶安全性和便利性。</p>
+                        <a href="https://www.tesla.com/blog" target="_blank" class="text-accent hover:underline flex items-center">
+                            阅读更多 <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-dark rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all-300 border border-gray-800 hover-lift">
+                    <div class="h-48">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Neuralink%20brain%20computer%20interface%20FDA%20approval&image_size=landscape_16_9" alt="Neuralink FDA approval" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-sm text-gray-400">2026年2月</span>
+                        <h3 class="text-xl font-semibold mt-2 mb-4 text-white">Neuralink获得FDA人体试验批准</h3>
+                        <p class="text-gray-400 mb-4">Neuralink的脑机接口技术获得了FDA的人体试验批准，为革命性的医疗治疗铺平了道路。这项技术有望帮助瘫痪患者恢复运动能力。</p>
+                        <a href="https://www.neuralink.com/news/" target="_blank" class="text-accent hover:underline flex items-center">
+                            阅读更多 <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-dark rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all-300 border border-gray-800 hover-lift">
+                    <div class="h-48">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=X%20super%20app%20launch%20social%20media&image_size=landscape_16_9" alt="X super app launch" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-sm text-gray-400">2026年1月</span>
+                        <h3 class="text-xl font-semibold mt-2 mb-4 text-white">X推出超级应用功能</h3>
+                        <p class="text-gray-400 mb-4">X（前Twitter）推出了期待已久的超级应用功能，整合了社交网络、支付、 messaging等多种服务，成为互联网的"数字 town square"。</p>
+                        <a href="https://www.x.com" target="_blank" class="text-accent hover:underline flex items-center">
+                            阅读更多 <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-dark rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all-300 border border-gray-800 hover-lift">
+                    <div class="h-48">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Tesla%20gigafactory%20expansion%20renewable%20energy&image_size=landscape_16_9" alt="Tesla Gigafactory expansion" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-sm text-gray-400">2025年12月</span>
+                        <h3 class="text-xl font-semibold mt-2 mb-4 text-white">特斯拉超级工厂扩大产能</h3>
+                        <p class="text-gray-400 mb-4">特斯拉宣布扩大全球超级工厂的产能，以满足不断增长的电动汽车需求。新的产能将使特斯拉能够每年生产超过200万辆电动汽车。</p>
+                        <a href="https://www.tesla.com/blog" target="_blank" class="text-accent hover:underline flex items-center">
+                            阅读更多 <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-dark rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all-300 border border-gray-800 hover-lift">
+                    <div class="h-48">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=The%20Boring%20Company%20tunnel%20project%20completion&image_size=landscape_16_9" alt="The Boring Company tunnel project" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-sm text-gray-400">2025年11月</span>
+                        <h3 class="text-xl font-semibold mt-2 mb-4 text-white">The Boring Company完成首个城市隧道项目</h3>
+                        <p class="text-gray-400 mb-4">The Boring Company完成了首个城市地下交通隧道项目，为解决城市交通拥堵问题提供了新的解决方案。该隧道能够以高速运送乘客和车辆。</p>
+                        <a href="https://www.boringcompany.com/news/" target="_blank" class="text-accent hover:underline flex items-center">
+                            阅读更多 <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系 -->
+    <section id="contact" class="py-24 bg-dark">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-16">联系埃隆</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div class="bg-space p-8 rounded-xl border border-gray-800 hover-lift">
+                        <h3 class="text-2xl font-semibold mb-6 text-white">社交媒体</h3>
+                        <div class="space-y-4">
+                            <a href="#" class="flex items-center p-3 bg-gray-800 rounded-lg hover:bg-gray-700 transition-all-300 hover-scale">
+                                <i class="fas fa-twitter text-2xl mr-4 text-accent"></i>
+                                <span class="text-white">@elonmusk</span>
+                            </a>
+                            <a href="#" class="flex items-center p-3 bg-gray-800 rounded-lg hover:bg-gray-700 transition-all-300 hover-scale">
+                                <i class="fas fa-instagram text-2xl mr-4 text-accent"></i>
+                                <span class="text-white">@elonmusk</span>
+                            </a>
+                            <a href="#" class="flex items-center p-3 bg-gray-800 rounded-lg hover:bg-gray-700 transition-all-300 hover-scale">
+                                <i class="fas fa-linkedin text-2xl mr-4 text-accent"></i>
+                                <span class="text-white">Elon Musk</span>
+                            </a>
+                            <a href="#" class="flex items-center p-3 bg-gray-800 rounded-lg hover:bg-gray-700 transition-all-300 hover-scale">
+                                <i class="fas fa-youtube text-2xl mr-4 text-accent"></i>
+                                <span class="text-white">Elon Musk</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="bg-space p-8 rounded-xl border border-gray-800 hover-lift">
+                        <h3 class="text-2xl font-semibold mb-6 text-white">公司网站</h3>
+                        <div class="space-y-4">
+                            <a href="https://www.spacex.com" target="_blank" class="flex items-center p-3 bg-gray-800 rounded-lg hover:bg-gray-700 transition-all-300 hover-scale">
+                                <i class="fas fa-rocket text-2xl mr-4 text-accent"></i>
+                                <span class="text-white">SpaceX</span>
+                            </a>
+                            <a href="https://www.tesla.com" target="_blank" class="flex items-center p-3 bg-gray-800 rounded-lg hover:bg-gray-700 transition-all-300 hover-scale">
+                                <i class="fas fa-car text-2xl mr-4 text-accent"></i>
+                                <span class="text-white">特斯拉</span>
+                            </a>
+                            <a href="https://www.neuralink.com" target="_blank" class="flex items-center p-3 bg-gray-800 rounded-lg hover:bg-gray-700 transition-all-300 hover-scale">
+                                <i class="fas fa-brain text-2xl mr-4 text-accent"></i>
+                                <span class="text-white">Neuralink</span>
+                            </a>
+                            <a href="https://www.x.com" target="_blank" class="flex items-center p-3 bg-gray-800 rounded-lg hover:bg-gray-700 transition-all-300 hover-scale">
+                                <i class="fas fa-twitter text-2xl mr-4 text-accent"></i>
+                                <span class="text-white">X</span>
+                            </a>
+                            <a href="https://www.tesla.com/solar" target="_blank" class="flex items-center p-3 bg-gray-800 rounded-lg hover:bg-gray-700 transition-all-300 hover-scale">
+                                <i class="fas fa-sun text-2xl mr-4 text-accent"></i>
+                                <span class="text-white">SolarCity</span>
+                            </a>
+                            <a href="https://www.boringcompany.com" target="_blank" class="flex items-center p-3 bg-gray-800 rounded-lg hover:bg-gray-700 transition-all-300 hover-scale">
+                                <i class="fas fa-road text-2xl mr-4 text-accent"></i>
+                                <span class="text-white">The Boring Company</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-space py-12 border-t border-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-xl font-bold mb-2 text-white">埃隆·马斯克</h3>
+                    <p class="text-gray-400">企业家 • 创新者 • 愿景家</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#home" class="text-gray-400 hover:text-white transition-all-300 relative group">
+                        首页
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#about" class="text-gray-400 hover:text-white transition-all-300 relative group">
+                        关于
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#companies" class="text-gray-400 hover:text-white transition-all-300 relative group">
+                        公司
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#achievements" class="text-gray-400 hover:text-white transition-all-300 relative group">
+                        成就
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#news" class="text-gray-400 hover:text-white transition-all-300 relative group">
+                        新闻
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#contact" class="text-gray-400 hover:text-white transition-all-300 relative group">
+                        联系
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2026 埃隆·马斯克. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 移动端菜单切换
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    // 关闭移动端菜单
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+
+        // 滚动动画
+        window.addEventListener('scroll', function() {
+            const elements = document.querySelectorAll('.bg-dark, .bg-space');
+            elements.forEach(element => {
+                const position = element.getBoundingClientRect();
+                if (position.top < window.innerHeight && position.bottom > 0) {
+                    element.classList.add('opacity-100');
+                    element.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
